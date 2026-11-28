@@ -17,7 +17,7 @@ Checked on 2026-10-15 with Chromium, WebGL rendering, and mobile touch emulation
 
 No JavaScript errors or unexpected failed local resources occurred in the normal browsing path. Fault-injection checks deliberately simulate unavailable 3D resources separately.
 
-The four distinct external destinations were also checked: GitHub repository, getting-started document and license returned HTTP 200; OpenReview redirects automated requests to its access-check page. These external services are outside this site's control.
+At the original audit, the GitHub repository, getting-started document and license returned HTTP 200. External destinations may change independently of this site.
 
 ## Fixes from this audit
 

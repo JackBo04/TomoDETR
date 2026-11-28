@@ -2,7 +2,7 @@
 
 ### Point-Set Prediction with Cross-Window Refinement for Cryo-ET Particle Localization
 
-[Paper](https://openreview.net/forum?id=i45Kyug4G9) · [**Project page & interactive comparisons**](https://jackbo04.github.io/TomoDETR/) · [Getting started](docs/GETTING_STARTED.md) · [Data preparation](docs/DATA.md) · [MIT license](LICENSE)
+[**Project page & interactive comparisons**](https://jackbo04.github.io/TomoDETR/) · [Getting started](docs/GETTING_STARTED.md) · [Data preparation](docs/DATA.md) · [MIT license](LICENSE)
 
 **TomoDETR finds particle centers directly in 3D cryo-electron tomograms.** A local set detector predicts particle coordinates and classes from point annotations. The **Cross-Window Query Refiner (CWQR)** then lets nearby candidates from overlapping windows exchange information, jointly refining their coordinates and class scores before final selection.
 
@@ -21,7 +21,7 @@
 
 ## Results
 
-Reported results from the current manuscript. Scores are percentages; improvements are percentage points.
+Results reported in the manuscript associated with this release. These are historical research results, not a reproduction benchmark of the released code. Published-table equivalence has not been established; see [implementation and protocol differences](docs/PAPER_ALIGNMENT.md#explicit-protocol-differences-and-unspecified-details). Scores are percentages; improvements are percentage points.
 
 | Method | CZII weighted F₄ | SHREC2021 F₁ | DeePiCt VPP pooled F₁ | DeePiCt Defocus pooled F₁ |
 |---|---:|---:|---:|---:|
@@ -91,16 +91,19 @@ Use `configs/shrec.yaml` or `configs/deepict.yaml` for the other datasets. Omit 
 
 The release contains source code and qualitative figure excerpts; pretrained checkpoints and full datasets are not bundled. Implementation and historical training details are documented in [Paper alignment](docs/PAPER_ALIGNMENT.md), with checks in [Validation](docs/VALIDATION.md).
 
-## Citation
+## Software citation
+
+The entry below cites this software repository.
 
 ```bibtex
-@misc{zou2026tomodetr,
+@misc{zou2026tomodetr_software,
   title  = {{TomoDETR}: Point-Set Prediction with Cross-Window Refinement
             for {Cryo-ET} Particle Localization},
   author = {Huangbo Zou and Suyi Chen and Mengxue Wang and Yilai Li
             and Zhaoqian Wang and Haibin Ling},
   year   = {2026},
-  url    = {https://openreview.net/forum?id=i45Kyug4G9}
+  note   = {Research software},
+  url    = {https://github.com/JackBo04/TomoDETR}
 }
 ```
 
