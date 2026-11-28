@@ -37,13 +37,13 @@ The without-CWQR endpoint is retained solely as the paper's named comparison: us
 
 ## Explicit protocol differences and unspecified details
 
-1. **CZII initialization:** the current manuscript states 40 *joint* CWQR epochs. Historical result-producing runs also used score and coordinate initialization stages; the local review-fix notes explicitly distinguish joint duration from total historical training. This release implements the stated 40-epoch joint objective from identity initialization and does not reconstruct omitted stages. Published-table equivalence has not been established.
+1. **CZII initialization:** the current manuscript states 40 *joint* CWQR epochs. Historical result-producing runs also used score and coordinate initialization stages; the local review-fix notes explicitly distinguish joint duration from total historical training. This release implements the stated 40-epoch joint objective from identity initialization and does not reconstruct omitted stages.
 2. **SHREC final selection:** this release uses class-agnostic NMS, as specified by the current manuscript. The configuration uses a shared 10-voxel radius from the historical SHREC endpoint.
 3. **Inference scores:** each query uses foreground argmax label and its softmax probability, consistent with the main local implementation. No foreground-sum scoring or residual-alpha branch is retained.
 4. **DeePiCt:** the release follows the manuscript's independent within-condition 6/2/2 protocol, not old VPP Train8-to-defocus transfer. NMS radii of 5 voxels and particle radii of 10 voxels come from existing dataset configs; evaluation tolerance is the manuscript's 10 voxels. Calibration jointly optimizes pooled F1 across the two classes using validation data only.
 5. **Checkpoint selection:** training exports all epochs. The documented quick start uses final epochs; selecting another checkpoint must use validation/calibration only. No historical per-seed best checkpoints or thresholds are invented.
 6. **Implementation defaults:** detector dimension 128, channels 32/64/128/256, four sampling points per head/level, augmentation probabilities and 1,024 samples/epoch are retained from local source/configs. The 80/20 centered/uniform sampling is described by the compiled controlled-training protocol. All stochastic augmentation uses an epoch/index-derived seed.
-7. **Precision and caching:** export runs float32, training uses CUDA bfloat16 autocast for the detector, and CWQR uses float32. Cache features are float32; each cache records the detector and input-volume hashes. These choices provide a transparent reference path, not a reproduction of historical timing measurements.
+7. **Precision and caching:** export runs float32, training uses CUDA bfloat16 autocast for the detector, and CWQR uses float32. Cache features are float32; each cache records the detector and input-volume hashes.
 
 ## License
 
